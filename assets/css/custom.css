@@ -214,7 +214,13 @@ article h4 {
   height: auto;
 }
 
-.image-lightbox {
+/* 关闭状态下的 dialog 必须隐藏，否则作者样式 display:flex 会覆盖
+   浏览器内置的 dialog:not([open]) { display: none }，导致遮罩常驻页面 */
+.image-lightbox:not([open]) {
+  display: none;
+}
+
+.image-lightbox[open] {
   width: 100vw;
   height: 100vh;
   max-width: none;
