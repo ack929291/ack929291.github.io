@@ -427,3 +427,17 @@ pre code {
 a:visited {
   color: #2a7ae2;
 }
+
+/* ===== 列表：嵌套列表和下一条并列项之间补回间距 ===== */
+/* minima 把 li > ul / li > ol 的 margin-bottom 设成 0，列表项里的嵌套列表
+   会和下面一条并列项贴在一起（只剩行高）。这里补回和其他列表项一致的
+   15px 节奏；整张列表最后一项里的嵌套列表不再叠加，否则会和外层 ul 自己的
+   15px 叠成 30px。 */
+.post-content li > ul,
+.post-content li > ol {
+  margin-bottom: 15px;
+}
+.post-content li:last-child > ul:last-child,
+.post-content li:last-child > ol:last-child {
+  margin-bottom: 0;
+}
