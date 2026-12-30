@@ -14,17 +14,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== 中西文混排：在渲染层自动补充中文与英文/数字间距 ===== */
-.post-title,
-.post-content {
-  text-autospace: normal;
-}
-
-.post-content pre,
-.post-content code,
-.post-content .katex-display {
-  text-autospace: no-autospace;
-}
+/* 中西文混排：由 assets/js/autospace.js 插入真实空格字符，
+   宽度等于一个普通空格；已有空格的位置不会重复添加。 */
 
 h1, h2, h3, h4, h5, h6 {
   font-family: -apple-system, BlinkMacSystemFont,
